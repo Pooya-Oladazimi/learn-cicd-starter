@@ -23,7 +23,7 @@ jobs: # multiple jobs can run on a same runner
 
   style:
     name: Style
-    runs-on: ubtuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out code
