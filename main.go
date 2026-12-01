@@ -7,6 +7,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
+	"time"
 
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
@@ -89,10 +91,16 @@ func main() {
 
 	router.Mount("/v1", v1Router)
 	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: router,
+		Addr:              ":" + port,
+		Handler:           router,
+		ReadTimeout:       time.Second * 30,
+		ReadHeaderTimeout: time.Second * 30,
+		WriteTimeout:      time.Second * 30,
 	}
-
-	log.Printf("Serving on port: %s\n", port)
+	portNumber, err := strconv.Atoi(port)
+	if err != nil {
+		log.Fatal("Port must be a positive integer.")
+	}
+	log.Printf("Serving on port: %d\n", portNumber)
 	log.Fatal(srv.ListenAndServe())
 }
