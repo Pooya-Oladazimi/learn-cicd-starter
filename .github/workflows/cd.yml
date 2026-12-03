@@ -34,6 +34,6 @@ jobs:
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v3'
 
-      - name: 'Use gcloud CLI'
+      - name: 'Deploy'
         run: 'gcloud builds submit --tag us-central1-docker.pkg.dev/$(gcloud config get-value project)/notely-ar-repo/notely:latest .'
 
